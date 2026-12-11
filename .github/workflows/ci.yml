@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the server (warnings are errors)
+        run: make CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -Werror"
+
+      - name: Unit and API tests
+        run: make test CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -Werror"
+
+      - name: HTTP smoke test
+        run: make smoke
+
+  sanitizers:
+    name: Tests under AddressSanitizer and UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests with sanitizers
+        env:
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: make test CXXFLAGS="-std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror"
+
+  wasm:
+    name: WebAssembly build is reproducible
+    runs-on: ubuntu-latest
+    env:
+      WASI_SDK_VERSION: "25"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install wasi-sdk
+        run: |
+          curl -sSL -o wasi-sdk.tar.gz \
+            "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_VERSION}/wasi-sdk-${WASI_SDK_VERSION}.0-x86_64-linux.tar.gz"
+          tar xzf wasi-sdk.tar.gz
+          echo "WASI_SDK=$PWD/wasi-sdk-${WASI_SDK_VERSION}.0-x86_64-linux" >> "$GITHUB_ENV"
+      - name: Rebuild public/wasm/aero.wasm
+        run: make wasm
+      - name: Committed binary matches the sources
+        run: git diff --exit-code --stat public/wasm/aero.wasm
+
+  docker:
+    name: Docker image builds and serves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t aero:ci .
+      - name: Health check
+        run: |
+          docker run -d --name aero -p 8080:8080 aero:ci
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:8080/api/health && exit 0
+            sleep 1
+          done
+          docker logs aero
+          exit 1
