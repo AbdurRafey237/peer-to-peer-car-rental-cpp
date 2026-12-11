@@ -1,0 +1,15 @@
+# One-click deploy on Render (https://render.com) — "New > Blueprint" and pick this repo.
+services:
+  - type: web
+    name: aero
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AERO_DATA_DIR
+        value: /app/data
+    # On a paid plan, uncomment to keep users/cars/bookings across redeploys:
+    # disk:
+    #   name: aero-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

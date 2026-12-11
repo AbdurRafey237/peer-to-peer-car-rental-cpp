@@ -1,0 +1,158 @@
+/* ============================================================================
+   3D Photo Showroom ring styles (all classes start with .sr so nothing else
+   on your page is affected). Dark by default; light when <html data-theme="light">.
+   ========================================================================== */
+.sr {
+  --sr-text: #eef1f6;
+  --sr-muted: #8f97a6;
+  --sr-accent: #4b8df8;
+  --sr-card-border: rgba(255, 255, 255, 0.10);
+  --sr-btn-bg: rgba(255, 255, 255, 0.06);
+  --sr-btn-border: rgba(255, 255, 255, 0.14);
+  --sr-floor: radial-gradient(60% 55% at 50% 0%, rgba(120, 150, 210, 0.14), transparent 70%);
+  --sr-shadow: rgba(0, 0, 0, 0.65);
+  --sr-reflect: 0.42;
+  --sr-w: 260px;
+  --sr-h: 333px;
+  position: relative;
+  color: var(--sr-text);
+  font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-theme="light"] .sr {
+  --sr-text: #0d1220;
+  --sr-muted: #5c6575;
+  --sr-accent: #2f74f0;
+  --sr-card-border: rgba(10, 20, 40, 0.10);
+  --sr-btn-bg: #ffffff;
+  --sr-btn-border: rgba(10, 20, 40, 0.14);
+  --sr-floor: radial-gradient(60% 55% at 50% 0%, rgba(47, 116, 240, 0.10), transparent 70%);
+  --sr-shadow: rgba(20, 30, 50, 0.28);
+  --sr-reflect: 0.22;
+}
+
+.sr-stage {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  perspective: 1100px;
+  perspective-origin: 50% 38%;
+  cursor: grab;
+  touch-action: pan-y;               /* vertical page scroll still works on phones */
+  overflow: hidden;
+}
+.sr-stage.grabbing { cursor: grabbing; }
+.sr-floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+  background: var(--sr-floor);
+  pointer-events: none;
+}
+.sr-ring {
+  position: absolute;
+  left: 50%; top: 6%;
+  width: var(--sr-w); height: var(--sr-h);
+  margin-left: calc(var(--sr-w) / -2);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.sr-card {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+.sr-tilt img, .sr-back img, .sr-reflect { filter: brightness(var(--sr-light, 1)); }
+.sr-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.sr-back { transform: rotateY(180deg); }
+.sr-tilt, .sr-back img {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--sr-card-border);
+  box-shadow: 0 30px 50px -24px var(--sr-shadow);
+  background: #111;
+}
+.sr-tilt { transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+.sr-tilt img, .sr-back img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.sr-back img { object-fit: cover; }
+
+/* moving light on the front card */
+.sr-shine {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--sr-mx, 30%) var(--sr-my, 20%), rgba(255,255,255,0.38), rgba(255,255,255,0) 45%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.sr-card.is-front .sr-shine { opacity: 1; }
+.sr-card.is-front .sr-tilt { box-shadow: 0 40px 70px -26px var(--sr-shadow), 0 0 0 1px var(--sr-card-border); }
+
+/* mirror reflection on the floor */
+.sr-reflect {
+  position: absolute; left: 0; top: calc(100% + 6px);
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  transform: scaleY(-1);
+  opacity: var(--sr-reflect);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 42%);
+          mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 42%);
+}
+
+/* controls under the ring */
+.sr-controls {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  margin-top: 4px;
+}
+.sr-arrow {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--sr-btn-border);
+  background: var(--sr-btn-bg);
+  color: var(--sr-text);
+  font-size: 26px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; padding: 0 0 3px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.sr-arrow:hover { border-color: var(--sr-accent); transform: scale(1.06); }
+.sr-arrow:focus-visible, .sr-dot:focus-visible { outline: 2px solid var(--sr-accent); outline-offset: 3px; }
+.sr-meta { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 150px; }
+.sr-label { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; min-height: 1.3em; text-align: center; }
+.sr-dots { display: flex; gap: 7px; }
+.sr-dot {
+  width: 7px; height: 7px; border-radius: 99px; padding: 0; border: 0; cursor: pointer;
+  background: var(--sr-muted); opacity: 0.45;
+  transition: width 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+}
+.sr-dot.on { width: 22px; opacity: 1; background: var(--sr-accent); }
+
+/* full-size view */
+.sr-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(4, 6, 10, 0.88);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  cursor: zoom-out; padding: 24px;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.sr-lightbox.open { opacity: 1; }
+.sr-lightbox[hidden] { display: none; }
+.sr-lightbox img {
+  max-width: min(1100px, 100%); max-height: calc(100vh - 90px);
+  border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transform: scale(0.96); transition: transform 0.3s cubic-bezier(.2,.7,.2,1);
+}
+.sr-lightbox.open img { transform: none; }
+.sr-lb-label { color: #fff; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+
+@media (max-width: 600px) {
+  .sr-tilt, .sr-back img, .sr-reflect { border-radius: 14px; }
+  .sr-arrow { width: 40px; height: 40px; }
+  .sr-controls { gap: 12px; }
+}

@@ -1,0 +1,20 @@
+# build output
+/aero
+/build/
+/dist/
+*.o
+*.tmp
+
+# runtime data (users, cars, bookings, uploads)
+/data/
+
+# editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# local assistant configuration (never committed)
+.claude/
+CLAUDE.md

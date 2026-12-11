@@ -1,0 +1,2 @@
+// Demo car photos that exist in public/assets/cars (used by the WebAssembly backend)
+export const DEMO_PHOTOS = ["1.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17-2.jpg", "17-3.jpg", "17-4.jpg", "17-5.jpg", "17.jpg", "18-2.jpg", "18-3.jpg", "18.jpg", "19.jpg", "2.jpg", "20-2.jpg", "20-3.jpg", "20.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg"];

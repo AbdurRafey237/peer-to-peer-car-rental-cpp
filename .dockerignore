@@ -1,0 +1,9 @@
+aero
+build
+dist
+data
+tests
+docs
+*.tmp
+.git
+.github

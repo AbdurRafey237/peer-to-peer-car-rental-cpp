@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aero — Rent cars from people you trust</title>
+  <meta name="description" content="Aero is a peer-to-peer car rental marketplace in Pakistan. Find cars near you by city and time, with or without a driver, and rent directly from verified owners.">
+  <meta name="theme-color" content="#f4f6fa">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/ring.css">
+  <script>
+    // apply the saved theme before the page paints (no flash)
+    // light by default; dark only if the visitor chose it before
+    try { var t = localStorage.getItem('aero-theme'); document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); } catch (e) {}
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+  <header class="nav">
+    <div class="wrap">
+      <a href="/" class="logo" aria-label="Aero home">AERO<span class="dot">.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/cars" data-nav="cars">Explore Cars</a>
+        <a href="/about" data-nav="about">About</a>
+        <a href="/help" data-nav="help">Help</a>
+        <a href="/list-car" data-nav="list-car">List Your Car</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="logo">AERO<span class="dot">.</span></a>
+          <p>Peer-to-peer car rental for Pakistan. Rent cars from people you trust, or earn from the car parked outside your home.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <a href="/cars">All cars</a>
+          <a href="/cars?body=suv">SUVs</a>
+          <a href="/cars?driver=with">Cars with driver</a>
+          <a href="/dashboard/list">List your car</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="/about">About Aero</a>
+          <a href="/help">Help &amp; FAQ</a>
+          <a href="/rules">Rules &amp; regulations</a>
+          <a href="/register">Create account</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="mailto:jamiulalampial@gmail.com">jamiulalampial@gmail.com</a>
+          <a href="tel:+923214587309">+92 321 4587309</a>
+          <a href="tel:+923335172046">+92 333 5172046</a>
+          <p style="margin-top:6px">Islamabad · Rawalpindi · Lahore · Karachi · Peshawar</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Aero. All rights reserved.</span>
+        <span>Payments are made in cash. Easypaisa or bank transfer only by mutual arrangement.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
