@@ -1239,7 +1239,7 @@ function pageAbout() {
       <h3>How Aero works</h3>
       <p>Renters search by city and exact time, see a clear price set by the owner, and send a request, with or without a driver. The owner approves or declines. Our system checks every booking so the same car can never be confirmed twice for overlapping times.</p>
       <h3>Built with C++</h3>
-      <p>The whole Aero backend, from the web server to bookings, pricing, suggestions and data storage, is written in C++ as our CS-110 Fundamentals of Computer Programming project at NUST.</p>
+      <p>The whole Aero backend, from the web server to bookings, pricing, suggestions and data storage, is written in C++ as our university project at NUST.</p>
     </div>
     <div class="coverflow reveal" id="coverflow"><div class="cf-track" id="cfTrack"></div>
       <div class="cf-info"><b id="cfTitle">Loading cars…</b><span id="cfPrice"></span></div>
@@ -1247,7 +1247,8 @@ function pageAbout() {
   </div></section>
   <section class="section alt"><div class="wrap"><div class="section-head"><div><span class="kicker">Team</span><h2>The people behind Aero</h2></div></div>
     <div class="team">
-      <div class="owner-card"><span class="avatar">MA</span><div><b>Md Toufik Junayed Abir</b><div class="meta">Accounts, search &amp; booking</div></div></div>
+      <div class="owner-card"><span class="avatar">AR</span><div><b>Abdur Rafey</b><div class="meta">Project lead, C++ core, WebAssembly &amp; deployment</div></div></div>
+      <div class="owner-card"><span class="avatar">MA</span><div><b>Muhammad Toufik Junayed Abir</b><div class="meta">Accounts, search &amp; booking</div></div></div>
       <div class="owner-card"><span class="avatar">JP</span><div><b>Jamiul Alam Pial</b><div class="meta">Owner tools, dashboard &amp; data storage</div></div></div>
     </div></div></section>`;
   mountCoverflow();
