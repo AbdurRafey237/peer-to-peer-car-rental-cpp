@@ -285,13 +285,14 @@ bool base64Decode(const string& in, string& out) {
     for (int i = 0; i < 64; i++) table[(unsigned char)chars[i]] = i;
     out.clear();
     out.reserve(in.size() * 3 / 4);
-    int buffer = 0, bits = 0;
+    unsigned int buffer = 0;   // only the low bits are needed, so it is kept small
+    int bits = 0;
     for (int i = 0; i < (int)in.size(); i++) {
         unsigned char c = (unsigned char)in[i];
         if (c == '=') break;
         if (c == '\n' || c == '\r' || c == ' ') continue;
         if (table[c] < 0) return false;
-        buffer = (buffer << 6) | table[c];
+        buffer = ((buffer << 6) | (unsigned int)table[c]) & 0xFFFFu;
         bits += 6;
         if (bits >= 8) {
             bits -= 8;
