@@ -7,11 +7,11 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f6df6"></a>
   <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white">
   <img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-WASI-654FF0?logo=webassembly&logoColor=white">
-  <a href="https://aero-pearl-pi.vercel.app/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-Vercel-000000?logo=vercel&logoColor=white"></a>
+  <a href="https://peer-to-peer-car-rental-lime.vercel.app/"><img alt="Live demo" src="https://img.shields.io/badge/live%20demo-Vercel-000000?logo=vercel&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <b><a href="https://aero-pearl-pi.vercel.app/">Live demo</a></b> ·
+  <b><a href="https://peer-to-peer-car-rental-lime.vercel.app/">Live demo</a></b> ·
   <a href="#-getting-started">Run it locally</a> ·
   <a href="#-architecture">Architecture</a> ·
   <a href="#-api-reference">API</a> ·
