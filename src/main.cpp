@@ -1,7 +1,7 @@
 // ============================================================================
 //  Aero - Peer-to-Peer Car Rental System
 //  NUST university project
-//  Team: Abdur Rafey (481981, lead), Muhammad Toufik Junayed Abir (624156)
+//  Team: Abdur Rafey (481981), Muhammad Toufik Junayed Abir (624156)
 //        and Jamiul Alam Pial (624155)
 //
 //  main.cpp : reads settings, loads data from text files, starts the server.

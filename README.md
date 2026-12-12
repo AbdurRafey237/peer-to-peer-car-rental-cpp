@@ -302,11 +302,11 @@ Dockerfile, render.yaml, vercel.json   deployment
 
 | Name | Role |
 |---|---|
-| **Abdur Rafey** | Project lead, C++ core, WebAssembly port, testing and deployment |
-| Muhammad Toufik Junayed Abir | Accounts, search and booking |
-| Jamiul Alam Pial | Owner tools, dashboard and data storage |
+| Abdur Rafey | Project proposal, C++ back-end design, HTTP server, booking state machine and WebAssembly port |
+| Muhammad Toufik Junayed Abir | Accounts, search, similar-car suggestions, renter bookings and pricing |
+| Jamiul Alam Pial | Owner tools, data storage, 3D car previews and automated tests |
 
-Built at NUST, Islamabad.
+Built for CS-108 Information and Communication Technology at NUST SEECS, Islamabad.
 
 ## 📄 License
 

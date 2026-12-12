@@ -1247,9 +1247,9 @@ function pageAbout() {
   </div></section>
   <section class="section alt"><div class="wrap"><div class="section-head"><div><span class="kicker">Team</span><h2>The people behind Aero</h2></div></div>
     <div class="team">
-      <div class="owner-card"><span class="avatar">AR</span><div><b>Abdur Rafey</b><div class="meta">Project lead, C++ core, WebAssembly &amp; deployment</div></div></div>
-      <div class="owner-card"><span class="avatar">MA</span><div><b>Muhammad Toufik Junayed Abir</b><div class="meta">Accounts, search &amp; booking</div></div></div>
-      <div class="owner-card"><span class="avatar">JP</span><div><b>Jamiul Alam Pial</b><div class="meta">Owner tools, dashboard &amp; data storage</div></div></div>
+      <div class="owner-card"><span class="avatar">AR</span><div><b>Abdur Rafey</b><div class="meta">C++ back-end, HTTP server &amp; WebAssembly</div></div></div>
+      <div class="owner-card"><span class="avatar">MA</span><div><b>Muhammad Toufik Junayed Abir</b><div class="meta">Accounts, search, bookings &amp; pricing</div></div></div>
+      <div class="owner-card"><span class="avatar">JP</span><div><b>Jamiul Alam Pial</b><div class="meta">Owner tools, data storage &amp; tests</div></div></div>
     </div></div></section>`;
   mountCoverflow();
   after();
