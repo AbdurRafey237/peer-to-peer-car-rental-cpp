@@ -306,7 +306,7 @@ Dockerfile, render.yaml, vercel.json   deployment
 | Muhammad Toufik Junayed Abir | Accounts, search, similar-car suggestions, renter bookings and pricing |
 | Jamiul Alam Pial | Owner tools, data storage, 3D car previews and automated tests |
 
-Built for CS-108 Information and Communication Technology at NUST SEECS, Islamabad.
+Built for CS-108 Applications of Information and Communication Technologies at NUST SEECS, Islamabad.
 
 ## 📄 License
 
