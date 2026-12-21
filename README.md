@@ -2,6 +2,8 @@
   <img src="docs/assets/banner.svg" alt="Aero: peer-to-peer car rental with a C++17 backend" width="100%">
 </p>
 
+<h1 align="center">Aero: Peer-to-Peer Car Rental Platform</h1>
+
 <p align="center">
   <a href="https://github.com/AbdurRafey237/peer-to-peer-car-rental-cpp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AbdurRafey237/peer-to-peer-car-rental-cpp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f6df6"></a>
@@ -12,13 +14,15 @@
 
 <p align="center">
   <b><a href="https://peer-to-peer-car-rental-lime.vercel.app/">Live demo</a></b> ·
-  <a href="#-getting-started">Run it locally</a> ·
+  <a href="#-setup-and-run">Setup and run</a> ·
   <a href="#-architecture">Architecture</a> ·
   <a href="#-api-reference">API</a> ·
   <a href="#-testing-and-ci">Tests</a>
 </p>
 
 ---
+
+## 📖 Overview
 
 **Aero** is a peer-to-peer car rental marketplace for Pakistan. Car owners list the
 car parked outside their home, set their own daily and hourly prices, and approve
@@ -33,11 +37,12 @@ hosting such as Vercel, with the backend executing inside the visitor's browser.
 
 ## Contents
 
+- [Overview](#-overview)
 - [Highlights](#-highlights)
 - [Screenshots](#-screenshots)
-- [Tech stack](#-tech-stack)
+- [Technologies used](#-technologies-used)
 - [Architecture](#-architecture)
-- [Getting started](#-getting-started)
+- [Setup and run](#-setup-and-run)
 - [Configuration](#-configuration)
 - [Deployment](#-deployment)
 - [API reference](#-api-reference)
@@ -75,7 +80,7 @@ hosting such as Vercel, with the backend executing inside the visitor's browser.
   </tr>
 </table>
 
-## 🧰 Tech stack
+## 🧰 Technologies used
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=cpp,wasm,js,threejs,html,css,docker,vercel,githubactions,linux&perline=10" alt="C++, WebAssembly, JavaScript, Three.js, HTML, CSS, Docker, Vercel, GitHub Actions, Linux">
@@ -118,7 +123,7 @@ gives it a virtual `/data` folder, and calls the exported `aero_handle()` functi
 directly. Both paths run the exact same `api.cpp` and `store.cpp`, so behaviour is
 identical. Only `http.cpp` (sockets) is swapped for `wasm_main.cpp` (exports).
 
-## 🚀 Getting started
+## 🚀 Setup and run
 
 ### Prerequisites
 
