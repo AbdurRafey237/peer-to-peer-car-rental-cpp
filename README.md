@@ -50,6 +50,7 @@ hosting such as Vercel, with the backend executing inside the visitor's browser.
 - [Testing and CI](#-testing-and-ci)
 - [Project structure](#-project-structure)
 - [Team](#-team)
+- [Report and presentation](#-report-and-presentation)
 - [License](#-license)
 
 ## ✨ Highlights
@@ -312,6 +313,11 @@ Dockerfile, render.yaml, vercel.json   deployment
 | Jamiul Alam Pial | Owner tools, data storage, 3D car previews and automated tests |
 
 Built for CS-108 Applications of Information and Communication Technologies at NUST SEECS, Islamabad.
+
+## 📑 Report and presentation
+
+- [Project report (PDF)](docs/report/Aero_Project_Report.pdf)
+- [Presentation slides (PowerPoint)](docs/report/Aero_Presentation.pptx)
 
 ## 📄 License
 
