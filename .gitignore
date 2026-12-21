@@ -14,7 +14,3 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
-
-# local assistant configuration (never committed)
-.claude/
-CLAUDE.md
